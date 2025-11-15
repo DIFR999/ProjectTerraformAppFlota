@@ -1,15 +1,8 @@
 <h1 style="text-align: center;"> 🚗Proyecto Terraform: Despliegue de una Plataforma de Alquiler y Flota de Vehículos con Terraform</h1><br><br> 
 
+Proyecto de infraestructura en Azure utilizando el Terraform para la plataforma de Alquiler y Flota de Vehículos blindados y que lleva análisis de datos en tiempo real.
 
 
-Proyecto de infraestructura en Azure utilizando el Terraform para la plataforma de Alquiler y Flota de Vehículos blindados y que lleva  análisis de datos en tiempo real.
-
----
-## 📋 Tabla de Contenidos
-- [Diagrama de arquitectura](#☁️diagrama-de-arquitectura)
-- [Justificación detallada de servicios](#🧾-justificación-detallada-de-servicios)
-- [Evidencias de despliegue](#📸-evidencias-de-despliegue)
-- [Reflexiones finales](#💭-reflexiones-finales)
 
 ---
 ## ☁️Diagrama de arquitectura
@@ -157,6 +150,19 @@ Confirmación visual desde la GUI de Azure:
 - ✅ Todos los servicios se desplegaron exitosamente
 - 🏢 La arquitectura completa está operativa en Azure
 
+##  Comprobación de Cambios con todos los servicios al mismo tiempo
+![captura 18](/images/captura18.png "Captura 18")  
+En esta captura se realiza la comprobación de los cambios mediante terraform plan. Se muestran todos los cambios finales a implementar todos los servicios al mismo de la arquitectura desplegada en Azure, para comprobar que el codigo se puede reutiliza.
+
+##  Confirmación de Éxito
+![captura 19](/images/captura19.png "Captura 19")  
+Confirmación desde los servidores de Azure de que los cambios se completaron exitosamente, se mira un error pero se levanto casi todos los servicios, solo hubo problema con el key vault, ya que para probar esto, q se forzo a borrar todos los servicios desde el portal azure, pero el azure guarda por un tiempo el key vault, y no puede usar ese nombre del key vault que teniamos y tuvo que cambiarse mas adelante:
+- ✅ Estado: Completado(Solo falto un servicio)
+- ⏱️ Tiempo total: 8 minutos 20 segundos (Se tardo mucho por Synapse)
+
+##  Creación del ultimo servicio Key vault
+![captura 20](/images/captura20.png "Captura 19") 
+Aqui se volvio aplica el terraform apply, pero se cambio el nombre del key vault y se creo el ultimo recurso que falta de mi arquitectura y se comprobo que mi codigo esta parametrizado para su reutilización.
 
 
 ---
