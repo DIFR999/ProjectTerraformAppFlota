@@ -10,11 +10,7 @@ variable "location" {
 }
 
 
-variable "locationopcional" {
-    type = string
-    description = "Ubicación o región de Azure donde se implementarán los recursos que tenga problemas"
-    default ="West US 3"
-}
+
 variable "proyect" {
     type = string
     description = "Nombre del proyecto o aplicación que se desplegará en la nube."

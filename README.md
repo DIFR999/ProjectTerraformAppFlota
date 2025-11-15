@@ -6,13 +6,13 @@ Proyecto de infraestructura en Azure utilizando el Terraform para la plataforma 
 
 ---
 ## 📋 Tabla de Contenidos
-- [Diagrama de arquitectura](#diagrama-de-arquitectura)
-- [Justificación detallada de servicios](#justificación-detallada-de-servicios)
-- [Evidencias de despliegue](#evidencias-de-despliegue)
-- [Reflexiones finales](#reflexiones-finales)
+- [Diagrama de arquitectura](#☁️diagrama-de-arquitectura)
+- [Justificación detallada de servicios](#🧾-justificación-detallada-de-servicios)
+- [Evidencias de despliegue](#📸-evidencias-de-despliegue)
+- [Reflexiones finales](#💭-reflexiones-finales)
 
 ---
-## ☁️ Diagrama de arquitectura
+## ☁️Diagrama de arquitectura
 ![Diagrama de arquitectura de la solución](/images/Arquitectura.png "Diagrama de arquitectura de la solución")    
 
 ---
@@ -72,7 +72,7 @@ En resumen:
 
 ---
 
-## Evidencias de despliegue
+## 📸 Evidencias de despliegue
 ### Captura 1 
 ![captura 1](/images/captura1.png "Captura 1 ")  
 Creación del grupo de recurso que se denomina rg-AlquilerFlotaSegura-dev.
@@ -157,6 +157,8 @@ Confirmación visual desde la GUI de Azure:
 - ✅ Todos los servicios se desplegaron exitosamente
 - 🏢 La arquitectura completa está operativa en Azure
 
+
+
 ---
 ## 💭 Reflexiones finales
 
@@ -236,8 +238,9 @@ Esto debería crear la Storage Account primero y luego el Data Lake sin errores.
 
 ### Por qué separar OLTP de OLAP en alquiler de vehículos. ¿Qué pasa si consultas pesadas corren sobre la BD de reservas?
 En el  proyecto se confirma la importancia de mantener OLTP separado de OLAP. En un sistema de alquiler de vehículos, las operaciones de reservas y cambios de estado requieren baja latencia. Si se ejecutaran consultas analíticas pesadas (agregaciones, históricos, telemetría), estas podrían generar bloqueos, ralentizaciones y degradación del servicio. En muchas empresas como Microsoft recomienda explícitamente separar cargas analíticas y transaccionales para garantizar estabilidad operativa. Por lo que es necesario mantener separado lo operativo de lo analítico permite ejecutar cálculos pesados, cargas históricas y análisis sin riesgo de afectar la experiencia del usuario o la operación del negocio.
- **Beneficios de separar**
-
+ **Beneficios de separar** 
+ - Las consultas analíticas no afectan el sistema de reservas
+ - La app mantiene latencias consistentes
 
 ### Importancia de usar un servicio de orquestación en lugar de un script manual programado
 Esta se toma en cuenta en requisito 3 de mi insfraestructura,debemos entender que un script programado no ofrece control sobre reintentos, monitoreo, fallas, dependencia entre tareas ni trazabilidad. En cambio,usar un servicio de orquetación de datos como el Synapse proporciona todas estas capacidades y se integra directamente con SQL y el Data Lake, lo que garantiza que los datos se carguen de forma confiable. Esta diferencia es fundamental en arquitecturas orientadas a datos donde la calidad y consistencia son tan importantes como la operación diaria.
